@@ -1,0 +1,88 @@
+# Sets up the editing form at pagescms.org. See README.md.
+media:
+  input: photos
+  output: /photos
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+  maxsize: 15MB
+settings:
+  content:
+    merge: true
+content:
+  - name: cats
+    label: Cats
+    type: collection
+    path: content/cats
+    format: json
+    filename:
+      template: "{primary}.json"
+      field: false
+    subfolders: false
+    view:
+      primary: name
+      fields: [photo, name, status, age]
+      sort: [name, status]
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: hidden
+        description: When a cat goes home, choose Adopted. You don't need to delete anything.
+        options:
+          values:
+            - { value: ready, label: Ready now }
+            - { value: healing, label: Still healing }
+            - { value: adopted, label: Adopted }
+            - { value: hidden, label: Hidden (not on the website) }
+      - name: photo
+        label: Photo
+        type: image
+        description: One clear photo of the cat. Leave people out unless they said yes.
+      - name: sex
+        label: Sex
+        type: select
+        options:
+          values: [Female, Male, Not sure yet]
+      - name: age
+        label: Age
+        type: string
+        description: For example, 4 months or 3 years.
+      - name: group
+        label: Kitten, adult or senior
+        type: select
+        required: true
+        options:
+          values: [Kitten, Adult, Senior]
+      - name: look
+        label: Color or breed
+        type: string
+        description: For example, Orange tabby.
+      - name: bio
+        label: About this cat
+        type: text
+        required: true
+        description: Two or three sentences. Never include an adopter's name, address or phone number.
+      - name: sample
+        type: boolean
+        hidden: true
+  - name: settings
+    label: Rescue details
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - { name: email, label: Email, type: string, required: true }
+      - { name: phone, label: Phone, type: string, description: Leave empty if you don't want it on the website. }
+      - { name: address, label: Address or area you serve, type: string }
+      - { name: hours, label: Hours, type: string, description: "For example, Saturdays 11 to 3, or By appointment." }
+      - { name: fees, label: Adoption fees, type: text }
+      - { name: application_url, label: Adoption application link, type: string }
+      - { name: donate_url, label: Donation link, type: string, description: Paste the whole link from PayPal or Zeffy. It starts with https. }
+      - { name: nonprofit, label: Nonprofit status and tax ID, type: string }
+      - { name: facebook, label: Facebook link, type: string }
+      - { name: instagram, label: Instagram link, type: string }

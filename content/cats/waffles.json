@@ -1,0 +1,11 @@
+{
+  "name": "Waffles",
+  "status": "adopted",
+  "photo": "/photos/sample-waffles.jpg",
+  "sex": "Male",
+  "age": "5 months",
+  "group": "Kitten",
+  "look": "Cream",
+  "bio": "Found under a porch, now sleeps on shoulders. Fine with kids and calm dogs.",
+  "sample": true
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Clementine",
+  "status": "ready",
+  "photo": "/photos/sample-clementine.jpg",
+  "sex": "Female",
+  "age": "4 months",
+  "group": "Kitten",
+  "look": "Calico",
+  "bio": "All elbows and opinions. Needs another young cat to wrestle with.",
+  "sample": true
+}

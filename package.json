@@ -1,0 +1,11 @@
+{
+  "name": "love-is-cat-rescue",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": { "sharp": "0.35.6" }
+}

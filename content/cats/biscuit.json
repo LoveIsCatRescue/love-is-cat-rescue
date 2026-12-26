@@ -1,0 +1,11 @@
+{
+  "name": "Biscuit",
+  "status": "ready",
+  "photo": "/photos/sample-biscuit.jpg",
+  "sex": "Male",
+  "age": "3 years",
+  "group": "Adult",
+  "look": "Orange tabby",
+  "bio": "Came in with a broken leg and now runs the hallway. Loves people, unsure about dogs.",
+  "sample": true
+}

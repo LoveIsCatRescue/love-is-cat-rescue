@@ -1,0 +1,11 @@
+{
+  "name": "Pepper",
+  "status": "healing",
+  "photo": "/photos/sample-pepper.jpg",
+  "sex": "Female",
+  "age": "2 years",
+  "group": "Adult",
+  "look": "Gray tabby",
+  "bio": "Resting after eye surgery. Purrs through every checkup and eats like a champion.",
+  "sample": true
+}
