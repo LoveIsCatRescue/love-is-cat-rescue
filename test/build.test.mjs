@@ -35,6 +35,8 @@ test('each status shows in the right place', async () => {
 test('launching removes sample cats, notes and unfilled details', async () => {
   await cat('a', { name: 'Samplecat', sample: true });
   await cat('b', { name: 'Realcat' });
+  const settings = path.join(root, 'content/settings.json');
+  await fs.writeFile(settings, JSON.stringify({ ...JSON.parse(await fs.readFile(settings, 'utf8')), donate_url: '' }));
   await build({ root, out });
   assert.match(await read('index.html'), /Samplecat[\s\S]*\[ADD DONATION LINK\]/);
   await build({ root, out, config: { launched: true, url: 'https://example.org' } });
