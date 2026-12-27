@@ -1,11 +1,11 @@
 {
-  "name": "Biscuit",
-  "status": "adopted",
+  "name": "Alice",
+  "status": "ready",
   "photo": "/photos/57b171678d3d1991dadbd7ac.jpeg",
-  "sex": "Male",
-  "age": "3 years",
-  "group": "Adult",
-  "look": "Orange tabby",
-  "bio": "Came in with a broken leg and now runs the hallway. Loves people, unsure about dogs.",
+  "sex": "Female",
+  "age": "6 months",
+  "group": "Kitten",
+  "look": "Gray long hair",
+  "bio": "This sweet girl who came in instead of going back to a colony is ready for a loving home.",
   "sample": true
 }
