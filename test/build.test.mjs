@@ -37,7 +37,7 @@ test('launching removes sample cats, notes and unfilled details', async () => {
   await cat('b', { name: 'Realcat' });
   const settings = path.join(root, 'content/settings.json');
   await fs.writeFile(settings, JSON.stringify({ ...JSON.parse(await fs.readFile(settings, 'utf8')), donate_url: '' }));
-  await build({ root, out });
+  await build({ root, out, config: { launched: false } });
   assert.match(await read('index.html'), /Samplecat[\s\S]*\[ADD DONATION LINK\]/);
   await build({ root, out, config: { launched: true, url: 'https://example.org' } });
   const html = await read('index.html');
