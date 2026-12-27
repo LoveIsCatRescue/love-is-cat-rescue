@@ -73,6 +73,8 @@ export async function build({ root = HERE, out = path.join(HERE, 'dist'), config
   const apply = link(s.application_url), donate = link(s.donate_url);
   if (launched) for (const [k, v] of Object.entries({ url, application_url: apply, donate_url: donate })) if (!v) warn(`${k} is missing or is not a full https link.`);
   const mail = `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`;
+  const facebook = link(s.facebook);
+  const reach = `${facebook ? `<a href="${esc(facebook)}">message us on Facebook</a> or ` : ''}email ${mail}`;
   const facts = (c) => [c.sex, c.age, c.look].filter(Boolean).map(esc).join(', ');
   const photo = (c, root, lazy = true) => c.img
     ? `<img class="photo" src="${root}${c.img}.webp" alt="${esc(c.name)}${c.look ? ', ' + esc(c.look.toLowerCase()) : ''}"${lazy ? ' loading="lazy"' : ''}>`
@@ -133,7 +135,7 @@ ${cats.some((c) => c.sample) ? '<p class="small">These are sample cats, drawn as
 
 ${apply ? `<section class="apply" id="apply"><div class="wrap split">
 <div class="words"><div><img class="jump" src="assets/pounce.png" alt=""><h2>Apply for a kitten</h2></div>
-<p class="lead">Fill in our online application. Questions first? Send an email and tell us who you are hoping to meet.</p>
+<p class="lead">Fill in our online application. Questions first? You can ${reach}. Tell us who you are hoping to meet.</p>
 ${need('fees', 'ADOPTION FEES') ? `<p><strong>Adoption fees</strong><br>${need('fees', 'ADOPTION FEES')}</p>` : ''}
 <a class="btn fill" href="${esc(apply)}">Open the application</a></div>
 <div class="paint"><img src="assets/fluffy.png" alt=""></div>
@@ -154,7 +156,7 @@ ${need('fees', 'ADOPTION FEES') ? `<p><strong>Adoption fees</strong><br>${need('
 <div><h3>Volunteer</h3><p>Clean, feed, drive to vet visits, take photos, or sit quietly with a shy cat.</p></div>
 <div><h3>Give supplies</h3><p>Unopened food, litter, clean towels and blankets, carriers, and heating pads made for pets.</p></div></div>
 <form id="ask" method="post" action="${site.contactFormKey ? 'https://api.web3forms.com/submit' : `mailto:${esc(s.email)}`}" data-email="${esc(s.email)}" data-cats="${esc(JSON.stringify(Object.fromEntries(here.map((c) => [c.slug, c.name]))))}">
-<img class="perch" src="assets/sit.png" alt=""><h2>Send us a note</h2><p>Or email ${mail}</p>
+<img class="perch" src="assets/sit.png" alt=""><h2>Send us a note</h2><p>You can also ${reach}.</p>
 ${site.contactFormKey ? `<input type="hidden" name="access_key" value="${esc(site.contactFormKey)}">` : ''}
 <label class="trap" aria-hidden="true">Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
 <label>Your name<input id="ask-name" name="name" autocomplete="name" required></label>
@@ -183,7 +185,7 @@ ${site.contactFormKey ? `<input type="hidden" name="access_key" value="${esc(sit
       title: `${c.name} | Love Is Cat Rescue & Recovery`, desc: c.bio, root: '../', file: `cats/${c.slug}`, share: c.img ? `${c.img}-share.jpg` : undefined,
       body: `<section><div class="wrap split profile">${photo(c, '../', false)}<div class="words"><div class="name"><h1>${esc(c.name)}</h1>${tag(c)}</div>
 <p><strong>${facts(c)}</strong></p><p class="bio">${esc(c.bio)}</p>
-${gone ? `<p>${esc(c.name)} has found a home.</p>` : `<div class="row">${apply ? `<a class="btn fill" href="${esc(apply)}">Apply to adopt</a>` : ''}<a class="btn" href="../index.html#ask-${c.slug}">Ask about ${esc(c.name)}</a></div>`}
+${gone ? `<p>${esc(c.name)} has found a home.</p>` : `<div class="row">${apply ? `<a class="btn fill" href="${esc(apply)}">Apply to adopt</a>` : ''}<a class="btn" href="../index.html#ask-${c.slug}">Ask about ${esc(c.name)}</a></div>\n<p>Interested in ${esc(c.name)}? You can also ${reach}.</p>`}
 <a href="../index.html#cats">See all the cats</a></div></div></section>`,
     }));
   }
