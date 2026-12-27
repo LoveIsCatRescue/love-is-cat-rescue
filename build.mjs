@@ -1,4 +1,5 @@
 // Turns content/ and photos/ into the finished website in dist/.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,6 +32,7 @@ async function loadCats(root, launched, warn) {
 }
 
 // Resizes each photo and drops hidden details such as where it was taken.
+// The name changes with the photo, so browsers never show an old one.
 async function makePhoto(root, out, cat, warn) {
   if (!cat.photo) return null;
   const base = path.join(root, 'photos');
@@ -38,9 +40,10 @@ async function makePhoto(root, out, cat, warn) {
   if (!src.startsWith(base + path.sep)) { warn(`${cat.name}: photo must be in the photos folder.`); return null; }
   try {
     const input = await fs.readFile(src);
-    await sharp(input).rotate().resize(1200, 1200, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(out, `photos/${cat.slug}.webp`));
-    await sharp(input).rotate().resize(1200, 630, { fit: 'cover', position: 'attention' }).jpeg({ quality: 80 }).toFile(path.join(out, `photos/${cat.slug}-share.jpg`));
-    return `photos/${cat.slug}.webp`;
+    const name = `photos/${cat.slug}-${createHash('sha256').update(input).digest('hex').slice(0, 8)}`;
+    await sharp(input).rotate().resize(1200, 1200, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(out, `${name}.webp`));
+    await sharp(input).rotate().resize(1200, 630, { fit: 'cover', position: 'attention' }).jpeg({ quality: 80 }).toFile(path.join(out, `${name}-share.jpg`));
+    return name;
   } catch (e) {
     warn(`${cat.name}: photo could not be used (${e.message}). Showing a drawing instead.`);
     return null;
@@ -72,7 +75,7 @@ export async function build({ root = HERE, out = path.join(HERE, 'dist'), config
   const mail = `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`;
   const facts = (c) => [c.sex, c.age, c.look].filter(Boolean).map(esc).join(', ');
   const photo = (c, root, lazy = true) => c.img
-    ? `<img class="photo" src="${root}${c.img}" alt="${esc(c.name)}${c.look ? ', ' + esc(c.look.toLowerCase()) : ''}"${lazy ? ' loading="lazy"' : ''}>`
+    ? `<img class="photo" src="${root}${c.img}.webp" alt="${esc(c.name)}${c.look ? ', ' + esc(c.look.toLowerCase()) : ''}"${lazy ? ' loading="lazy"' : ''}>`
     : `<img class="photo none" src="${root}assets/fluffy.png" alt="Photo of ${esc(c.name)} coming soon">`;
   const tag = (c) => `<span class="tag ${c.status}">${STATUS[c.status]}</span>`;
 
@@ -177,7 +180,7 @@ ${site.contactFormKey ? `<input type="hidden" name="access_key" value="${esc(sit
   for (const c of cats) {
     const gone = c.status === 'adopted';
     await fs.writeFile(path.join(out, `cats/${c.slug}.html`), page({
-      title: `${c.name} | Love Is Cat Rescue & Recovery`, desc: c.bio, root: '../', file: `cats/${c.slug}`, share: c.img ? `photos/${c.slug}-share.jpg` : undefined,
+      title: `${c.name} | Love Is Cat Rescue & Recovery`, desc: c.bio, root: '../', file: `cats/${c.slug}`, share: c.img ? `${c.img}-share.jpg` : undefined,
       body: `<section><div class="wrap split profile">${photo(c, '../', false)}<div class="words"><div class="name"><h1>${esc(c.name)}</h1>${tag(c)}</div>
 <p><strong>${facts(c)}</strong></p><p class="bio">${esc(c.bio)}</p>
 ${gone ? `<p>${esc(c.name)} has found a home.</p>` : `<div class="row">${apply ? `<a class="btn fill" href="${esc(apply)}">Apply to adopt</a>` : ''}<a class="btn" href="../index.html#ask-${c.slug}">Ask about ${esc(c.name)}</a></div>`}

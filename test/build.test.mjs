@@ -44,14 +44,19 @@ test('launching removes sample cats, notes and unfilled details', async () => {
   assert.match(await read('cats/b.html'), /og:url" content="https:\/\/example.org\/cats\/b"/);
 });
 
-test('photos lose their location and get smaller', async () => {
+test('photos lose their location, get smaller, and get a new name when replaced', async () => {
   await sharp({ create: { width: 4000, height: 3000, channels: 3, background: 'teal' } }).withExif({ IFD3: { GPSLatitudeRef: 'N' } }).jpeg().toFile(path.join(root, 'photos/big.jpg'));
   await cat('a', { photo: '/photos/big.jpg' });
   await build({ root, out });
-  const meta = await sharp(path.join(out, 'photos/a.webp')).metadata();
+  const photo = async () => (await read('index.html')).match(/photos\/a-\w+\.webp/)[0];
+  const first = await photo();
+  const meta = await sharp(path.join(out, first)).metadata();
   assert.equal(meta.width, 1200);
   assert.equal(meta.exif, undefined);
   assert.equal(await exists('photos/big.jpg'), false);
+  await sharp({ create: { width: 900, height: 900, channels: 3, background: 'red' } }).jpeg().toFile(path.join(root, 'photos/big.jpg'));
+  await build({ root, out });
+  assert.notEqual(await photo(), first);
 });
 
 test('a missing, broken or outside photo falls back to the drawing', async () => {
