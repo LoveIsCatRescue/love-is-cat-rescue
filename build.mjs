@@ -116,7 +116,7 @@ ${body}
   const top = [['Where we are', need('address', 'ADDRESS OR AREA')], ['Hours', need('hours', 'HOURS')], ['Email', mail], ['Phone', esc(s.phone)]].filter(([, v]) => v);
 
   const home = `<section class="hero"><div class="wrap">
-<div class="words"><h1>Love is giving a hurt cat time to heal</h1>
+<div class="words"><h1>Love is giving a cat a chance of a loving home</h1>
 <p class="lead">We take in sick, injured and abandoned cats, see them through recovery, and find each one a home that fits.</p>
 <div class="row"><a class="btn fill" href="#cats">Meet the cats</a>${apply ? `<a class="btn" href="${esc(apply)}">Apply to adopt</a>` : ''}</div></div>
 <img class="logo" src="assets/logo.webp" width="1050" height="600" alt="Love Is Cat Rescue &amp; Recovery logo: black cats climbing over the letters on a burst of watercolor paint">
