@@ -118,7 +118,7 @@ ${body}
   const home = `<section class="hero"><div class="wrap">
 <div class="words"><h1>Love is giving a hurt cat time to heal</h1>
 <p class="lead">We take in sick, injured and abandoned cats, see them through recovery, and find each one a home that fits.</p>
-<div class="row"><a class="btn fill" href="#cats">Meet the cats</a>${apply ? `<a class="btn" href="${esc(apply)}">Apply for a kitten</a>` : ''}</div></div>
+<div class="row"><a class="btn fill" href="#cats">Meet the cats</a>${apply ? `<a class="btn" href="${esc(apply)}">Apply to adopt</a>` : ''}</div></div>
 <img class="logo" src="assets/logo.webp" width="1050" height="600" alt="Love Is Cat Rescue &amp; Recovery logo: black cats climbing over the letters on a burst of watercolor paint">
 </div><img class="perch" src="assets/lie.png" alt=""></section>
 <section class="facts" aria-label="Contact details"><div class="wrap">${top.map(([k, v]) => `<p><strong>${k}</strong><br>${v}</p>`).join('')}</div></section>
@@ -134,8 +134,8 @@ ${cats.some((c) => c.sample) ? '<p class="small">These are sample cats, drawn as
 </div></section>
 
 ${apply ? `<section class="apply" id="apply"><div class="wrap split">
-<div class="words"><div><img class="jump" src="assets/pounce.png" alt=""><h2>Apply for a kitten</h2></div>
-<p class="lead">Fill in our online application. Questions first? You can ${reach}. Tell us who you are hoping to meet.</p>
+<div class="words"><div><img class="jump" src="assets/pounce.png" alt=""><h2>Apply to adopt</h2></div>
+<p class="lead">Use the same online application for kittens and adult cats. Questions first? You can ${reach}. Tell us who you are hoping to meet.</p>
 ${need('fees', 'ADOPTION FEES') ? `<p><strong>Adoption fees</strong><br>${need('fees', 'ADOPTION FEES')}</p>` : ''}
 <a class="btn fill" href="${esc(apply)}">Open the application</a></div>
 <div class="paint"><img src="assets/fluffy.png" alt=""></div>
