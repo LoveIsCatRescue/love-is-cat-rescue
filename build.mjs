@@ -93,7 +93,7 @@ ${url && file !== undefined ? `<meta property="og:url" content="${esc(url)}/${fi
 <script type="module" src="${root}assets/site.js"></script>
 </head>
 <body>
-${launched ? '' : '<p class="draft">Draft website. Sample cats and missing details are still being replaced.</p>\n'}<header><div class="wrap">
+${launched ? '' : '<p class="draft">Draft website. Some details are still being added.</p>\n'}<header><div class="wrap">
 <a class="brand" href="${root}index.html"><img src="${root}assets/sit.png" alt=""><span><b>Love Is</b><i>Cat Rescue &amp; Recovery</i></span></a>
 <nav aria-label="Main"><a href="${root}index.html#cats">Adopt</a><a href="${root}index.html#recovery">Recovery</a><a href="${root}index.html#help">Get involved</a><a href="${root}index.html#found">Found a cat?</a><a class="btn fill" href="${root}index.html#donate">Donate</a></nav>
 </div></header>
